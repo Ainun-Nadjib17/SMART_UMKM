@@ -1,0 +1,151 @@
+Date,Store ID,Product ID,Category,Region,Inventory Level,Units Sold,Units Ordered,Demand Forecast,Price,Discount,Weather Condition,Holiday/Promotion,Competitor Pricing,Seasonality,DayOfWeek,Month,Day,IsWeekend,Lag_1_Sold,Lag_7_Sold,Rolling_7_Mean,Nama_Produk,Kategori_UMKM,Harga_IDR
+2023-12-03,S001,P0001,Groceries,South,482,122,81,128.17,21.92,0,Sunny,0,21.88,Spring,6,12,3,1,200.0,52.0,152.42857142857142,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-04,S001,P0001,Clothing,South,57,49,26,63.28,71.24,0,Rainy,0,75.94,Spring,0,12,4,0,122.0,187.0,162.42857142857142,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-05,S001,P0001,Electronics,North,104,66,122,80.12,44.77,0,Sunny,1,48.16,Autumn,1,12,5,0,49.0,89.0,142.71428571428572,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-06,S001,P0001,Electronics,West,242,67,56,81.04,37.09,5,Sunny,1,35.33,Spring,2,12,6,0,66.0,110.0,139.42857142857142,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-07,S001,P0001,Furniture,South,270,2,197,-0.96,37.65,5,Rainy,0,42.28,Spring,3,12,7,0,67.0,244.0,133.28571428571428,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-08,S001,P0001,Groceries,East,383,263,20,273.73,93.77,10,Rainy,1,94.58,Spring,4,12,8,0,2.0,185.0,98.71428571428571,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-09,S001,P0001,Electronics,West,176,174,46,190.74,69.45,5,Rainy,0,66.9,Summer,5,12,9,1,263.0,200.0,109.85714285714286,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-10,S001,P0001,Clothing,West,329,283,92,274.98,54.47,5,Sunny,1,51.89,Summer,6,12,10,1,174.0,122.0,106.14285714285714,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-11,S001,P0001,Furniture,South,208,143,34,160.84,72.95,20,Sunny,0,68.61,Spring,0,12,11,0,283.0,49.0,129.14285714285714,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-12,S001,P0001,Furniture,West,354,212,161,226.16,56.97,20,Rainy,0,58.28,Winter,1,12,12,0,143.0,66.0,142.57142857142858,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-13,S001,P0001,Clothing,North,184,65,118,84.35,74.85,15,Rainy,1,76.67,Spring,2,12,13,0,212.0,67.0,163.42857142857142,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-14,S001,P0001,Toys,East,70,49,110,60.76,35.9,20,Sunny,1,33.66,Autumn,3,12,14,0,65.0,2.0,163.14285714285714,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-15,S001,P0001,Furniture,West,246,162,182,174.59,24.78,5,Rainy,0,28.81,Summer,4,12,15,0,49.0,263.0,169.85714285714286,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-16,S001,P0001,Furniture,South,159,119,199,134.94,74.76,0,Cloudy,0,78.87,Summer,5,12,16,1,162.0,174.0,155.42857142857142,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-17,S001,P0001,Groceries,North,307,55,185,66.58,58.65,20,Cloudy,0,54.37,Summer,6,12,17,1,119.0,283.0,147.57142857142858,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-18,S001,P0001,Toys,North,440,84,58,98.5,14.31,10,Rainy,1,11.26,Winter,0,12,18,0,55.0,143.0,115.0,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-19,S001,P0001,Electronics,West,280,242,82,236.53,87.59,0,Cloudy,0,88.4,Summer,1,12,19,0,84.0,212.0,106.57142857142857,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-20,S001,P0001,Toys,North,233,136,180,137.16,22.73,20,Snowy,1,19.81,Spring,2,12,20,0,242.0,65.0,110.85714285714286,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-21,S001,P0001,Furniture,North,472,174,52,167.13,19.45,15,Sunny,1,16.24,Spring,3,12,21,0,136.0,49.0,121.0,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-22,S001,P0001,Toys,East,330,119,47,115.1,13.8,0,Snowy,1,16.33,Summer,4,12,22,0,174.0,162.0,138.85714285714286,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-23,S001,P0001,Electronics,West,452,188,184,201.72,79.47,20,Sunny,0,76.73,Winter,5,12,23,1,119.0,119.0,132.71428571428572,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-24,S001,P0001,Furniture,South,455,342,63,353.62,21.53,5,Rainy,1,21.7,Winter,6,12,24,1,188.0,55.0,142.57142857142858,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-25,S001,P0001,Electronics,East,109,86,26,95.24,72.86,20,Cloudy,0,71.66,Spring,0,12,25,0,342.0,84.0,183.57142857142858,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-26,S001,P0001,Groceries,West,372,46,177,61.65,18.23,5,Cloudy,0,19.26,Autumn,1,12,26,0,86.0,242.0,183.85714285714286,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-27,S001,P0001,Furniture,West,256,196,120,195.27,27.65,5,Sunny,0,29.1,Spring,2,12,27,0,46.0,136.0,155.85714285714286,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-28,S001,P0001,Groceries,North,104,67,64,78.15,77.61,0,Cloudy,1,78.0,Spring,3,12,28,0,196.0,174.0,164.42857142857142,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-29,S001,P0001,Toys,West,224,168,35,184.45,14.01,15,Snowy,1,18.51,Summer,4,12,29,0,67.0,119.0,149.14285714285714,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-30,S001,P0001,Furniture,North,208,30,167,20.66,57.0,10,Cloudy,0,54.92,Winter,5,12,30,1,168.0,188.0,156.14285714285714,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-31,S001,P0001,Clothing,West,135,26,54,42.53,12.17,0,Snowy,0,14.83,Winter,6,12,31,1,30.0,342.0,133.57142857142858,Kopi Susu Gula Aren 250ml,Minuman,15000
+2024-01-01,S001,P0001,Toys,East,223,40,93,53.56,55.26,15,Rainy,0,59.37,Winter,0,1,1,0,26.0,86.0,88.42857142857143,Kopi Susu Gula Aren 250ml,Minuman,15000
+2023-12-03,S001,P0002,Toys,North,347,265,153,274.76,38.11,0,Sunny,1,36.68,Summer,6,12,3,1,222.0,332.0,138.71428571428572,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-04,S001,P0002,Groceries,South,381,251,180,248.6,53.87,5,Cloudy,1,55.6,Autumn,0,12,4,0,265.0,36.0,129.14285714285714,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-05,S001,P0002,Furniture,South,153,82,145,74.31,87.76,0,Sunny,0,88.45,Summer,1,12,5,0,251.0,40.0,159.85714285714286,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-06,S001,P0002,Groceries,South,319,28,34,46.0,21.35,10,Snowy,0,21.16,Summer,2,12,6,0,82.0,292.0,165.85714285714286,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-07,S001,P0002,Clothing,South,129,73,161,78.11,19.45,20,Cloudy,0,17.85,Winter,3,12,7,0,28.0,27.0,128.14285714285714,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-08,S001,P0002,Furniture,North,63,54,173,70.3,61.25,15,Sunny,0,65.7,Spring,4,12,8,0,73.0,22.0,134.71428571428572,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-09,S001,P0002,Furniture,East,419,27,25,21.31,65.47,5,Snowy,0,61.55,Spring,5,12,9,1,54.0,222.0,139.28571428571428,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-10,S001,P0002,Clothing,North,479,332,112,336.54,13.01,20,Snowy,1,8.4,Spring,6,12,10,1,27.0,265.0,111.42857142857143,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-11,S001,P0002,Groceries,West,100,2,32,17.06,38.95,15,Snowy,0,35.06,Summer,0,12,11,0,332.0,251.0,121.0,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-12,S001,P0002,Electronics,South,249,9,36,6.59,48.86,15,Snowy,1,47.82,Autumn,1,12,12,0,2.0,82.0,85.42857142857143,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-13,S001,P0002,Electronics,West,470,271,175,280.78,44.87,0,Snowy,1,48.28,Winter,2,12,13,0,9.0,28.0,75.0,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-14,S001,P0002,Electronics,West,377,50,161,58.95,45.04,10,Rainy,1,46.39,Spring,3,12,14,0,271.0,73.0,109.71428571428571,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-15,S001,P0002,Clothing,North,229,121,118,133.82,72.76,15,Rainy,1,75.74,Winter,4,12,15,0,50.0,54.0,106.42857142857143,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-16,S001,P0002,Groceries,West,232,11,73,11.66,57.07,20,Snowy,1,57.9,Spring,5,12,16,1,121.0,27.0,116.0,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-17,S001,P0002,Electronics,East,122,116,27,115.66,19.43,15,Sunny,1,15.06,Summer,6,12,17,1,11.0,332.0,113.71428571428571,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-18,S001,P0002,Groceries,North,115,78,116,97.69,29.0,20,Rainy,0,28.97,Autumn,0,12,18,0,116.0,2.0,82.85714285714286,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-19,S001,P0002,Furniture,North,286,80,63,91.66,80.02,15,Cloudy,0,80.54,Autumn,1,12,19,0,78.0,9.0,93.71428571428571,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-20,S001,P0002,Groceries,North,400,139,180,136.26,39.04,10,Cloudy,1,36.47,Autumn,2,12,20,0,80.0,271.0,103.85714285714286,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-21,S001,P0002,Toys,North,409,242,141,248.19,70.27,5,Sunny,0,72.07,Summer,3,12,21,0,139.0,50.0,85.0,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-22,S001,P0002,Toys,South,390,233,119,225.02,10.47,5,Sunny,1,10.55,Summer,4,12,22,0,242.0,121.0,112.42857142857143,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-23,S001,P0002,Clothing,East,426,196,136,203.39,59.27,0,Snowy,1,57.92,Summer,5,12,23,1,233.0,11.0,128.42857142857142,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-24,S001,P0002,Groceries,West,227,155,119,174.89,10.55,15,Snowy,1,8.46,Winter,6,12,24,1,196.0,116.0,154.85714285714286,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-25,S001,P0002,Electronics,South,130,47,34,38.26,74.35,5,Cloudy,0,75.25,Autumn,0,12,25,0,155.0,78.0,160.42857142857142,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-26,S001,P0002,Clothing,South,489,176,95,170.6,69.5,10,Sunny,1,67.14,Autumn,1,12,26,0,47.0,80.0,156.0,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-27,S001,P0002,Clothing,South,81,48,34,45.23,85.11,20,Cloudy,1,88.36,Spring,2,12,27,0,176.0,139.0,169.71428571428572,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-28,S001,P0002,Clothing,South,156,22,115,22.54,73.74,20,Rainy,0,77.62,Winter,3,12,28,0,48.0,242.0,156.71428571428572,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-29,S001,P0002,Electronics,South,126,81,127,100.3,99.95,0,Cloudy,0,98.08,Autumn,4,12,29,0,22.0,233.0,125.28571428571429,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-30,S001,P0002,Furniture,West,335,105,45,96.14,47.6,20,Snowy,0,50.96,Spring,5,12,30,1,81.0,196.0,103.57142857142857,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-31,S001,P0002,Furniture,West,121,6,49,8.33,95.3,0,Rainy,0,98.36,Summer,6,12,31,1,105.0,155.0,90.57142857142857,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2024-01-01,S001,P0002,Furniture,West,217,99,73,101.47,44.84,10,Snowy,0,41.09,Winter,0,1,1,0,6.0,47.0,69.28571428571429,Keripik Singkong Balado 200g,Makanan Ringan,12000
+2023-12-03,S001,P0003,Groceries,West,50,4,165,0.74,14.6,15,Cloudy,0,19.17,Summer,6,12,3,1,65.0,184.0,177.85714285714286,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-04,S001,P0003,Furniture,North,493,329,92,334.75,94.63,0,Cloudy,1,91.72,Winter,0,12,4,0,4.0,103.0,152.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-05,S001,P0003,Furniture,North,453,39,166,58.64,53.21,0,Rainy,1,54.38,Spring,1,12,5,0,329.0,169.0,184.42857142857142,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-06,S001,P0003,Toys,North,387,315,136,307.82,48.73,0,Cloudy,1,47.65,Spring,2,12,6,0,39.0,8.0,165.85714285714286,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-07,S001,P0003,Groceries,North,454,85,118,97.2,54.35,15,Snowy,0,50.79,Winter,3,12,7,0,315.0,376.0,209.71428571428572,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-08,S001,P0003,Groceries,West,79,52,71,55.69,92.78,15,Rainy,1,93.72,Summer,4,12,8,0,85.0,340.0,168.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-09,S001,P0003,Electronics,East,498,323,195,340.35,31.5,5,Sunny,0,35.99,Autumn,5,12,9,1,52.0,65.0,127.0,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-10,S001,P0003,Electronics,South,98,29,56,23.94,65.19,10,Snowy,1,61.7,Summer,6,12,10,1,323.0,4.0,163.85714285714286,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-11,S001,P0003,Electronics,East,121,19,111,29.0,39.08,15,Sunny,0,35.67,Spring,0,12,11,0,29.0,329.0,167.42857142857142,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-12,S001,P0003,Furniture,North,180,43,152,43.31,90.34,20,Sunny,0,88.64,Summer,1,12,12,0,19.0,39.0,123.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-13,S001,P0003,Clothing,South,329,153,39,168.82,53.44,20,Snowy,0,57.84,Summer,2,12,13,0,43.0,315.0,123.71428571428571,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-14,S001,P0003,Furniture,West,161,93,115,88.25,73.03,20,Sunny,1,70.32,Spring,3,12,14,0,153.0,85.0,100.57142857142857,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-15,S001,P0003,Electronics,East,164,131,156,125.22,88.85,20,Cloudy,1,86.0,Summer,4,12,15,0,93.0,52.0,101.71428571428571,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-16,S001,P0003,Groceries,North,500,200,56,198.63,89.74,10,Snowy,1,92.77,Summer,5,12,16,1,131.0,323.0,113.0,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-17,S001,P0003,Toys,East,478,302,32,309.88,47.66,20,Cloudy,1,51.18,Autumn,6,12,17,1,200.0,29.0,95.42857142857143,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-18,S001,P0003,Groceries,South,86,6,161,18.45,30.65,15,Sunny,1,29.51,Summer,0,12,18,0,302.0,19.0,134.42857142857142,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-19,S001,P0003,Furniture,East,135,75,28,84.16,69.51,20,Rainy,0,64.93,Spring,1,12,19,0,6.0,43.0,132.57142857142858,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-20,S001,P0003,Electronics,North,189,62,190,57.24,86.78,20,Rainy,1,84.59,Winter,2,12,20,0,75.0,153.0,137.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-21,S001,P0003,Clothing,East,180,37,106,38.04,14.19,15,Sunny,0,10.83,Spring,3,12,21,0,62.0,93.0,124.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-22,S001,P0003,Furniture,South,56,19,106,24.49,75.82,15,Rainy,1,71.14,Spring,4,12,22,0,37.0,131.0,116.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-23,S001,P0003,Groceries,East,382,349,57,343.04,10.61,15,Rainy,1,9.82,Summer,5,12,23,1,19.0,200.0,100.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-24,S001,P0003,Toys,East,216,107,79,115.55,62.79,15,Cloudy,1,59.28,Winter,6,12,24,1,349.0,302.0,121.42857142857143,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-25,S001,P0003,Groceries,East,378,219,96,211.24,21.38,15,Snowy,0,20.64,Autumn,0,12,25,0,107.0,6.0,93.57142857142857,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-26,S001,P0003,Furniture,West,419,362,192,360.98,25.58,15,Snowy,1,24.33,Winter,1,12,26,0,219.0,75.0,124.0,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-27,S001,P0003,Toys,South,225,203,22,220.2,58.96,15,Rainy,1,59.6,Summer,2,12,27,0,362.0,62.0,165.0,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-28,S001,P0003,Groceries,West,229,212,55,218.6,21.99,10,Cloudy,1,26.34,Winter,3,12,28,0,203.0,37.0,185.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-29,S001,P0003,Furniture,South,381,107,200,103.99,56.48,20,Sunny,0,55.01,Winter,4,12,29,0,212.0,19.0,210.14285714285714,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-30,S001,P0003,Furniture,South,328,91,25,98.92,64.52,0,Snowy,0,60.59,Spring,5,12,30,1,107.0,349.0,222.71428571428572,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-31,S001,P0003,Clothing,North,253,143,158,159.67,78.64,20,Snowy,0,75.99,Autumn,6,12,31,1,91.0,107.0,185.85714285714286,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2024-01-01,S001,P0003,Toys,East,69,64,191,76.85,21.94,5,Snowy,0,25.07,Spring,0,1,1,0,143.0,219.0,191.0,Sambal Bawang Botol 150g,Bumbu & Sambal,22000
+2023-12-03,S001,P0004,Groceries,East,269,258,27,254.9,13.39,15,Cloudy,0,9.7,Winter,6,12,3,1,272.0,82.0,90.14285714285714,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-04,S001,P0004,Toys,East,141,112,49,104.57,63.87,10,Sunny,0,66.21,Winter,0,12,4,0,258.0,28.0,115.28571428571429,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-05,S001,P0004,Toys,North,470,296,135,312.18,44.15,0,Sunny,1,42.25,Winter,1,12,5,0,112.0,81.0,127.28571428571429,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-06,S001,P0004,Furniture,East,146,26,102,20.32,11.07,5,Sunny,1,7.72,Summer,2,12,6,0,296.0,23.0,158.0,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-07,S001,P0004,Electronics,West,341,303,96,296.11,75.27,20,Snowy,1,74.02,Autumn,3,12,7,0,26.0,46.0,158.42857142857142,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-08,S001,P0004,Clothing,West,270,219,84,210.2,70.24,5,Cloudy,0,71.99,Spring,4,12,8,0,303.0,99.0,195.14285714285714,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-09,S001,P0004,Furniture,South,389,293,46,286.12,51.09,15,Sunny,1,53.92,Winter,5,12,9,1,219.0,272.0,212.28571428571428,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-10,S001,P0004,Toys,West,421,229,165,244.08,22.76,0,Cloudy,0,19.51,Winter,6,12,10,1,293.0,258.0,215.28571428571428,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-11,S001,P0004,Furniture,South,403,222,188,213.53,80.45,20,Rainy,0,77.15,Winter,0,12,11,0,229.0,112.0,211.14285714285714,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-12,S001,P0004,Groceries,South,386,319,148,323.64,95.89,15,Sunny,0,97.14,Winter,1,12,12,0,222.0,296.0,226.85714285714286,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-13,S001,P0004,Furniture,North,411,50,162,42.3,26.7,20,Cloudy,0,30.29,Autumn,2,12,13,0,319.0,26.0,230.14285714285714,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-14,S001,P0004,Groceries,West,53,28,31,33.46,25.35,10,Cloudy,0,30.17,Winter,3,12,14,0,50.0,303.0,233.57142857142858,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-15,S001,P0004,Toys,North,80,15,120,7.72,90.94,15,Cloudy,1,89.26,Autumn,4,12,15,0,28.0,219.0,194.28571428571428,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-16,S001,P0004,Furniture,East,412,72,29,89.79,75.12,0,Rainy,0,75.13,Autumn,5,12,16,1,15.0,293.0,165.14285714285714,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-17,S001,P0004,Furniture,West,419,67,170,70.59,19.86,15,Snowy,1,14.86,Winter,6,12,17,1,72.0,229.0,133.57142857142858,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-18,S001,P0004,Groceries,West,241,177,113,189.83,22.73,10,Snowy,1,19.96,Autumn,0,12,18,0,67.0,222.0,110.42857142857143,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-19,S001,P0004,Electronics,East,80,27,87,28.24,18.14,10,Snowy,0,16.55,Winter,1,12,19,0,177.0,319.0,104.0,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-20,S001,P0004,Clothing,South,355,226,54,243.16,43.51,20,Cloudy,0,42.65,Winter,2,12,20,0,27.0,50.0,62.285714285714285,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-21,S001,P0004,Furniture,North,59,31,153,41.64,86.72,15,Snowy,1,90.36,Winter,3,12,21,0,226.0,28.0,87.42857142857143,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-22,S001,P0004,Electronics,South,348,153,34,149.44,94.67,5,Snowy,0,91.67,Spring,4,12,22,0,31.0,15.0,87.85714285714286,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-23,S001,P0004,Toys,South,486,71,139,70.28,70.66,20,Rainy,1,68.13,Summer,5,12,23,1,153.0,72.0,107.57142857142857,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-24,S001,P0004,Furniture,North,227,110,193,101.85,38.04,5,Cloudy,0,37.88,Summer,6,12,24,1,71.0,67.0,107.42857142857143,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-25,S001,P0004,Toys,West,120,94,29,101.01,88.28,20,Cloudy,1,86.19,Summer,0,12,25,0,110.0,177.0,113.57142857142857,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-26,S001,P0004,Groceries,North,264,123,56,133.43,65.1,20,Snowy,1,64.08,Spring,1,12,26,0,94.0,27.0,101.71428571428571,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-27,S001,P0004,Toys,West,418,360,116,374.12,45.1,10,Snowy,1,41.46,Winter,2,12,27,0,123.0,226.0,115.42857142857143,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-28,S001,P0004,Groceries,South,273,265,84,269.22,27.78,0,Cloudy,0,27.46,Winter,3,12,28,0,360.0,31.0,134.57142857142858,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-29,S001,P0004,Toys,West,107,73,47,90.85,93.76,10,Sunny,0,95.86,Winter,4,12,29,0,265.0,153.0,168.0,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-30,S001,P0004,Electronics,North,161,43,151,45.25,52.12,0,Rainy,0,54.37,Autumn,5,12,30,1,73.0,71.0,156.57142857142858,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-31,S001,P0004,Electronics,North,347,158,192,165.82,84.99,20,Rainy,0,81.3,Autumn,6,12,31,1,43.0,110.0,152.57142857142858,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2024-01-01,S001,P0004,Groceries,West,338,182,152,192.43,86.37,0,Cloudy,1,82.98,Spring,0,1,1,0,158.0,94.0,159.42857142857142,Basreng Pedas Daun Jeruk,Makanan Ringan,14000
+2023-12-03,S001,P0005,Furniture,South,314,287,100,278.52,62.42,0,Sunny,0,67.29,Spring,6,12,3,1,209.0,93.0,102.14285714285714,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-04,S001,P0005,Groceries,South,453,259,154,259.89,86.54,0,Cloudy,1,89.9,Spring,0,12,4,0,287.0,18.0,129.85714285714286,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-05,S001,P0005,Clothing,West,223,45,39,46.06,30.95,15,Rainy,0,28.29,Winter,1,12,5,0,259.0,4.0,164.28571428571428,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-06,S001,P0005,Electronics,East,224,191,119,204.97,12.83,5,Rainy,1,13.21,Autumn,2,12,6,0,45.0,57.0,170.14285714285714,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-07,S001,P0005,Furniture,North,200,91,38,102.69,79.21,10,Sunny,0,79.25,Spring,3,12,7,0,191.0,134.0,189.28571428571428,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-08,S001,P0005,Groceries,North,362,352,57,357.21,54.22,5,Sunny,1,57.4,Autumn,4,12,8,0,91.0,200.0,183.14285714285714,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-09,S001,P0005,Groceries,South,314,125,80,137.29,74.55,5,Cloudy,0,78.37,Autumn,5,12,9,1,352.0,209.0,204.85714285714286,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-10,S001,P0005,Electronics,East,92,36,69,43.65,80.39,0,Sunny,0,82.48,Spring,6,12,10,1,125.0,287.0,192.85714285714286,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-11,S001,P0005,Groceries,South,50,7,27,14.13,31.97,20,Snowy,1,33.95,Autumn,0,12,11,0,36.0,259.0,157.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-12,S001,P0005,Electronics,North,303,84,127,83.08,54.85,10,Snowy,1,50.04,Winter,1,12,12,0,7.0,45.0,121.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-13,S001,P0005,Furniture,East,321,190,200,183.92,20.32,5,Sunny,1,21.96,Autumn,2,12,13,0,84.0,191.0,126.57142857142857,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-14,S001,P0005,Furniture,North,187,186,150,183.48,75.21,15,Snowy,0,79.46,Autumn,3,12,14,0,190.0,91.0,126.42857142857143,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-15,S001,P0005,Electronics,East,422,187,97,201.69,67.92,10,Cloudy,0,67.0,Summer,4,12,15,0,186.0,352.0,140.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-16,S001,P0005,Groceries,South,62,46,178,50.86,47.17,20,Rainy,0,48.07,Summer,5,12,16,1,187.0,125.0,116.42857142857143,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-17,S001,P0005,Toys,South,332,289,96,279.08,76.88,0,Rainy,0,73.02,Spring,6,12,17,1,46.0,36.0,105.14285714285714,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-18,S001,P0005,Furniture,South,273,176,161,181.51,28.1,5,Sunny,0,25.91,Spring,0,12,18,0,289.0,7.0,141.28571428571428,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-19,S001,P0005,Clothing,South,163,18,63,29.28,69.64,20,Rainy,0,72.46,Summer,1,12,19,0,176.0,84.0,165.42857142857142,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-20,S001,P0005,Clothing,South,407,347,40,361.77,33.56,0,Sunny,1,34.87,Autumn,2,12,20,0,18.0,190.0,156.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-21,S001,P0005,Groceries,North,331,217,26,208.47,51.27,10,Rainy,0,49.01,Winter,3,12,21,0,347.0,186.0,178.42857142857142,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-22,S001,P0005,Toys,North,249,188,56,188.5,36.56,5,Rainy,0,32.01,Spring,4,12,22,0,217.0,187.0,182.85714285714286,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-23,S001,P0005,Furniture,North,308,182,191,180.51,72.91,15,Snowy,0,76.31,Spring,5,12,23,1,188.0,46.0,183.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-24,S001,P0005,Electronics,South,378,98,33,112.57,11.7,0,Snowy,0,10.34,Summer,6,12,24,1,182.0,289.0,202.42857142857142,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-25,S001,P0005,Toys,North,86,43,48,59.87,94.78,10,Rainy,1,93.29,Spring,0,12,25,0,98.0,176.0,175.14285714285714,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-26,S001,P0005,Clothing,West,476,458,200,462.09,77.6,5,Snowy,1,79.82,Autumn,1,12,26,0,43.0,18.0,156.14285714285714,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-27,S001,P0005,Toys,West,127,35,23,43.93,92.83,0,Cloudy,1,92.89,Autumn,2,12,27,0,458.0,347.0,219.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-28,S001,P0005,Groceries,East,282,97,169,96.39,11.88,20,Cloudy,0,10.34,Summer,3,12,28,0,35.0,217.0,174.42857142857142,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-29,S001,P0005,Electronics,North,346,270,134,286.26,32.17,5,Sunny,1,34.4,Autumn,4,12,29,0,97.0,188.0,157.28571428571428,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-30,S001,P0005,Clothing,East,463,132,59,136.07,72.93,10,Rainy,0,74.31,Summer,5,12,30,1,270.0,182.0,169.0,Teh Tarik Jelly Cup,Minuman,10000
+2023-12-31,S001,P0005,Electronics,East,224,52,62,59.07,49.93,0,Cloudy,0,53.67,Autumn,6,12,31,1,132.0,98.0,161.85714285714286,Teh Tarik Jelly Cup,Minuman,10000
+2024-01-01,S001,P0005,Groceries,North,471,272,167,266.62,15.58,20,Snowy,0,20.04,Autumn,0,1,1,0,52.0,43.0,155.28571428571428,Teh Tarik Jelly Cup,Minuman,10000

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartUMKM — AI Business Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white px-6 py-4 shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+            <div class="bg-emerald-500 text-slate-900 font-bold px-2.5 py-1 rounded-lg text-lg">AI</div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">SmartUMKM <span class="text-emerald-400 font-normal text-sm">| Business Assistant</span></h1>
+                <p class="text-xs text-slate-400">AI Prediksi & Rekomendasi • Manusia Eksekusi Keputusan</p>
+            </div>
+        </div>
+        <div class="text-right">
+            <span class="bg-slate-800 border border-slate-700 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-medium">
+                Model LightGBM Aktif • Akurasi Mingguan: <b id="badge-akurasi">80.35%</b>
+            </span>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- Bar Upload Data Penjualan CSV / Excel -->
+        <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-base font-bold text-slate-900">Sumber Data Historis Penjualan (CSV / Excel)</h2>
+                <p class="text-xs text-slate-500">Unggah rekapan penjualan harian toko Anda untuk diperbarui otomatis oleh AI.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="/api/download-template" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl border border-slate-300 transition">
+                    ⬇ Download Template Excel
+                </a>
+                <label class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer transition shadow-sm">
+                    ⬆ Upload Data Penjualan
+                    <input type="file" id="csvFileInput" accept=".csv, .xlsx, .xls" class="hidden" onchange="uploadCSV(this)">
+                </label>
+            </div>
+        </section>
+
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <p class="text-sm text-slate-500 font-medium">Proyeksi Omzet 7 Hari ke Depan</p>
+                <h2 id="kpi-omzet" class="text-3xl font-bold text-slate-900 mt-2">Rp 0</h2>
+                <p class="text-xs text-emerald-600 mt-2">Berdasarkan prediksi permintaan AI</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <p class="text-sm text-slate-500 font-medium">Produk Status Stok Kritis</p>
+                <h2 id="kpi-kritis" class="text-3xl font-bold text-rose-600 mt-2">0 Produk</h2>
+                <p class="text-xs text-slate-500 mt-2">Estimasi habis dalam ≤ 3 hari</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <p class="text-sm text-slate-500 font-medium">Total Saran Restock AI</p>
+                <h2 id="kpi-restock" class="text-3xl font-bold text-indigo-600 mt-2">0 Unit</h2>
+                <p class="text-xs text-slate-500 mt-2">Menunggu persetujuan pemilik usaha</p>
+            </div>
+        </section>
+
+        <!-- Grafik Prediksi Penjualan -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Proyeksi Penjualan Produk (14 Hari Historis vs 7 Hari Prediksi AI)</h3>
+                    <p class="text-sm text-slate-500">Pilih produk untuk melihat tren permintaan dan faktor keputusan AI</p>
+                </div>
+                <select id="product-selector" onchange="updateChart()" class="bg-slate-100 border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </select>
+            </div>
+            <div class="h-72">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Human-in-the-Loop Action Center -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Pusat Rekomendasi Stok & Keputusan Bisnis</h3>
+                    <p class="text-sm text-slate-500">AI menghitung kebutuhan stok optimal; Anda memegang kendali penuh atas order supplier.</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                            <th class="py-3.5 px-6">Produk UMKM</th>
+                            <th class="py-3.5 px-4">Stok Gudang</th>
+                            <th class="py-3.5 px-4">Prediksi 7 Hari</th>
+                            <th class="py-3.5 px-4">Saran Order AI</th>
+                            <th class="py-3.5 px-4">Analisis AI (Explainable)</th>
+                            <th class="py-3.5 px-6 text-right">Keputusan Anda</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recommendation-table" class="divide-y divide-slate-100 text-sm">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Log Keputusan Bisnis -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <h3 class="text-base font-bold text-slate-900 mb-3">Riwayat Keputusan Pemilik Usaha (Audit Log)</h3>
+            <div id="decision-logs" class="space-y-2 text-sm text-slate-600">
+                <p class="text-slate-400 italic">Belum ada keputusan yang diambil pada sesi ini.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Ubah Jumlah Order (Human Override) -->
+    <div id="overrideModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <h4 class="text-lg font-bold text-slate-900">Sesuaikan Jumlah Order Supplier</h4>
+            <p id="modal-product-name" class="text-sm text-slate-600 font-medium"></p>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Jumlah Unit Final (Keputusan Anda)</label>
+                <input type="number" id="modal-qty" class="w-full border border-slate-300 rounded-xl px-4 py-2 text-base font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Catatan / Alasan Bisnis (Opsional)</label>
+                <input type="text" id="modal-note" placeholder="Contoh: Budget dialihkan ke produk terlaris" class="w-full border border-slate-300 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="tutupModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                <button onclick="submitOverride()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Simpan Keputusan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- FLOATING CHATBOT: AI BUSINESS ADVISOR (GEMINI)             -->
+    <!-- ========================================================== -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+        <!-- Jendela Chat (Hidden secara default) -->
+        <div id="chatbot-window" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <!-- Header Chatbot -->
+            <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-emerald-500 text-slate-950 font-extrabold text-xs px-2 py-0.5 rounded-md">AI</span>
+                    <div>
+                        <h4 class="text-sm font-bold leading-tight">SmartUMKM Advisor</h4>
+                        <p class="text-[11px] text-emerald-400">Terhubung ke Data Prediksi Toko</p>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white text-lg font-bold px-1">&times;</button>
+            </div>
+
+            <!-- Area Percakapan -->
+            <div id="chat-messages" class="p-4 h-80 overflow-y-auto space-y-3 bg-slate-50 text-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-sm">
+                    Halo! Saya <b>AI Business Advisor</b>. Saya sudah membaca data prediksi stok & penjualan toko Anda. Ada yang ingin didiskusikan?
+                </div>
+                <!-- Quick Action Prompt -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="kirimPertanyaanCepat('')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium px-2.5 py-1.5 rounded-xl transition">
+                        ✨ Briefing Strategi Minggu Ini
+                    </button>
+                    <button onclick="kirimPertanyaanCepat('Produk mana yang paling mendesak dibelanjakan dan berapa total modalnya?')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-medium px-2.5 py-1.5 rounded-xl transition">
+                        💰 Hitung Prioritas Modal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Pesan -->
+            <div class="p-3 bg-white border-t border-slate-200 flex gap-2">
+                <input type="text" id="chat-input" placeholder="Tanya strategi stok / omzet..." 
+                    onkeypress="if(event.key === 'Enter') kirimChat()"
+                    class="flex-1 bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="kirimChat()" id="chat-send-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                    Kirim
+                </button>
+            </div>
+        </div>
+
+        <!-- Tombol Bubble Floating -->
+        <button onclick="toggleChatbot()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-3.5 rounded-full shadow-lg border border-slate-700 flex items-center gap-2.5 transition transform hover:scale-105">
+            <span class="bg-emerald-500 text-slate-950 font-extrabold text-xs px-2 py-0.5 rounded-full">AI</span>
+            <span class="text-sm font-semibold">Tanya AI Advisor</span>
+        </button>
+    </div>
+
+    <script>
+        let dashboardData = [];
+        let chartInstance = null;
+        let selectedOverridePid = null;
+
+        const formatRupiah = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+
+        async function loadDashboard() {
+            const res = await fetch('/api/dashboard');
+            const data = await res.json();
+            dashboardData = data.products;
+
+            // Update KPI
+            document.getElementById('kpi-omzet').innerText = formatRupiah(data.summary.total_potensi_omzet);
+            document.getElementById('kpi-kritis').innerText = `${data.summary.produk_kritis} Produk`;
+            document.getElementById('kpi-restock').innerText = `${data.summary.total_rekomendasi_unit} Unit`;
+
+            // Populate Dropdown Produk (jika belum terisi)
+            const selector = document.getElementById('product-selector');
+            if (selector.options.length === 0) {
+                dashboardData.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.product_id;
+                    opt.text = `${p.nama_produk} (${p.kategori})`;
+                    selector.appendChild(opt);
+                });
+            }
+
+            renderTable();
+            updateChart();
+            renderLogs(data.logs);
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('recommendation-table');
+            tbody.innerHTML = '';
+
+            dashboardData.forEach(p => {
+                let badgeClass = 'bg-emerald-100 text-emerald-700';
+                if (p.status_stok === 'KRITIS') badgeClass = 'bg-rose-100 text-rose-700';
+                else if (p.status_stok === 'PERLU RESTOCK') badgeClass = 'bg-amber-100 text-amber-700';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-4 px-6">
+                        <div class="font-bold text-slate-900">${p.nama_produk}</div>
+                        <div class="text-xs text-slate-500">${p.kategori} • ${formatRupiah(p.harga_idr)}/unit</div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="font-bold text-slate-800">${p.stok_saat_ini} unit</span>
+                        <div class="mt-1"><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${p.status_stok}</span></div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="font-semibold text-slate-800">${p.prediksi_7_hari} unit</div>
+                        <div class="text-xs text-slate-400">Safety stock: +${p.safety_stock}</div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="text-base font-bold text-indigo-600">+${p.rekomendasi_order} unit</div>
+                        <div class="text-xs text-slate-500">Est. Modal: ${formatRupiah(p.estimasi_modal_restock)}</div>
+                    </td>
+                    <td class="py-4 px-4 max-w-xs text-xs text-slate-600">
+                        ${p.alasan_ai}
+                    </td>
+                    <td class="py-4 px-6 text-right space-x-1">
+                        ${p.rekomendasi_order > 0 ? `
+                            <button onclick="kirimKeputusan('${p.product_id}', 'SETUJUI', ${p.rekomendasi_order}, 'Sesuai rekomendasi AI')" 
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                                Setujui
+                            </button>
+                            <button onclick="bukaModal('${p.product_id}', '${p.nama_produk}', ${p.rekomendasi_order})" 
+                                class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                                Ubah
+                            </button>
+                            <button onclick="kirimKeputusan('${p.product_id}', 'ABAIKAN', 0, 'Ditunda oleh pemilik')" 
+                                class="text-slate-400 hover:text-rose-600 text-xs font-medium px-2 py-1.5">
+                                Abaikan
+                            </button>
+                        ` : `<span class="text-xs font-medium text-emerald-600">✓ ${p.status_keputusan}</span>`}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateChart() {
+            const pid = document.getElementById('product-selector').value;
+            const prod = dashboardData.find(p => p.product_id === pid);
+            if (!prod) return;
+
+            const histCount = prod.chart.hist_dates.length;
+            const predCount = prod.chart.pred_dates.length;
+            const labels = [...prod.chart.hist_dates, ...prod.chart.pred_dates];
+            const histData = [...prod.chart.hist_sales, ...Array(predCount).fill(null)];
+            
+            // Sambungkan titik terakhir historis ke titik pertama prediksi agar garis menyambung mulus
+            const predData = histCount > 0 
+                ? [...Array(histCount - 1).fill(null), prod.chart.hist_sales[histCount - 1], ...prod.chart.pred_sales]
+                : [...prod.chart.pred_sales];
+
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Penjualan Aktual (Historis)',
+                            data: histData,
+                            borderColor: '#0f172a',
+                            backgroundColor: 'rgba(15, 23, 42, 0.1)',
+                            borderWidth: 2.5,
+                            tension: 0.3,
+                            pointRadius: 4
+                        },
+                        {
+                            label: 'Prediksi AI SmartUMKM (7 Hari ke Depan)',
+                            data: predData,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                            borderWidth: 2.5,
+                            borderDash: [6, 6],
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'Unit Terjual' } } }
+                }
+            });
+        }
+
+        async function kirimKeputusan(pid, aksi, jumlah, catatan) {
+            await fetch('/api/keputusan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: pid, aksi: aksi, jumlah_final: jumlah, catatan: catatan })
+            });
+            loadDashboard();
+        }
+
+        function bukaModal(pid, nama, saranQty) {
+            selectedOverridePid = pid;
+            document.getElementById('modal-product-name').innerText = nama;
+            document.getElementById('modal-qty').value = saranQty;
+            document.getElementById('modal-note').value = '';
+            document.getElementById('overrideModal').classList.remove('hidden');
+            document.getElementById('overrideModal').classList.add('flex');
+        }
+
+        function tutupModal() {
+            document.getElementById('overrideModal').classList.add('hidden');
+            document.getElementById('overrideModal').classList.remove('flex');
+        }
+
+        function submitOverride() {
+            const qty = document.getElementById('modal-qty').value;
+            const note = document.getElementById('modal-note').value || 'Penyesuaian manual pemilik usaha';
+            kirimKeputusan(selectedOverridePid, 'UBAH', qty, note);
+            tutupModal();
+        }
+
+        function renderLogs(logs) {
+            const container = document.getElementById('decision-logs');
+            if (!logs || logs.length === 0) return;
+            container.innerHTML = logs.map(l => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 gap-1">
+                    <div>
+                        <span class="font-mono text-xs text-slate-400 mr-2">[${l.waktu}]</span>
+                        <span class="font-bold text-slate-800">${l.produk}</span> — 
+                        <span class="font-semibold text-emerald-700">${l.aksi} (${l.jumlah} unit)</span>
+                    </div>
+                    <span class="text-xs text-slate-500">Catatan: ${l.catatan}</span>
+                </div>
+            `).join('');
+        }
+
+        async function uploadCSV(input) {
+            if (!input.files || input.files.length === 0) return;
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
+
+            const res = await fetch('/api/upload-csv', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await res.json();
+            if (res.ok) {
+                alert(result.message);
+                document.getElementById('product-selector').innerHTML = '';
+                loadDashboard();
+            } else {
+                alert('Error: ' + result.error);
+            }
+            input.value = '';
+        }
+
+        // ==========================================================
+        // FUNGSI CHATBOT AI BUSINESS ADVISOR
+        // ==========================================================
+        function toggleChatbot() {
+            const win = document.getElementById('chatbot-window');
+            win.classList.toggle('hidden');
+        }
+
+        function tambahBubbleChat(teks, pengirim = 'ai') {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            
+            if (pengirim === 'user') {
+                div.className = 'bg-indigo-600 text-white rounded-2xl rounded-tr-none p-3 ml-8 shadow-sm text-xs leading-relaxed';
+                div.textContent = teks;
+            } else {
+                div.className = 'bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-none p-3 mr-4 shadow-sm text-xs leading-relaxed whitespace-pre-line';
+                // Render format bold markdown (**teks**) ke HTML
+                div.innerHTML = teks.replace(/\*\*(.*?)\*\*/g, '<b class="text-slate-900">$1</b>');
+            }
+            
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div;
+        }
+
+        async function kirimPertanyaanCepat(pertanyaan) {
+            const labelUser = pertanyaan || 'Buatkan briefing strategi bisnis minggu ini.';
+            tambahBubbleChat(labelUser, 'user');
+            await prosesChatAPI(pertanyaan);
+        }
+
+        async function kirimChat() {
+            const input = document.getElementById('chat-input');
+            const teks = input.value.trim();
+            if (!teks) return;
+
+            input.value = '';
+            tambahBubbleChat(teks, 'user');
+            await prosesChatAPI(teks);
+        }
+
+        async function prosesChatAPI(pertanyaan) {
+            const sendBtn = document.getElementById('chat-send-btn');
+            sendBtn.disabled = true;
+            const loadingBubble = tambahBubbleChat('⏳ Menganalisis data stok & prediksi...', 'ai');
+
+            try {
+                const res = await fetch('/api/advisor', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pertanyaan: pertanyaan })
+                });
+                const data = await res.json();
+                loadingBubble.remove();
+
+                if (res.ok) {
+                    tambahBubbleChat(data.jawaban, 'ai');
+                } else {
+                    tambahBubbleChat('⚠️ ' + (data.error || 'Terjadi kesalahan pada AI Advisor.'), 'ai');
+                }
+            } catch (err) {
+                loadingBubble.remove();
+                tambahBubbleChat('⚠️ Gagal terhubung ke server backend.', 'ai');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+</html>
