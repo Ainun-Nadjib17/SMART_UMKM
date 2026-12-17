@@ -332,5 +332,13 @@ Gunakan format poin-poin yang rapi, tegas, dan langsung menyebut angka dari data
     except Exception as e:
         return jsonify({"error": f"Gagal menghubungi AI Advisor: {str(e)}"}), 500
 
+# ==========================================================
+# MODUL OPERASIONAL (Blueprint v2.0)
+# ==========================================================
+app.secret_key = os.getenv("SECRET_KEY") or "smartumkm-operasional-secret"
+
+from operasional import operasional_bp
+app.register_blueprint(operasional_bp)
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Operasional{% endblock %} · SMART UMKM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#050711',
+                        surface: '#0B1020',
+                        'surface-soft': '#11182B',
+                        'text-primary': '#F5F7FF',
+                        'text-muted': '#A5AEC4',
+                        cyan: '#19DDF2',
+                        blue: '#426BFF',
+                        violet: '#8B5CF6',
+                        magenta: '#D946EF',
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'Sora', 'sans-serif'],
+                        body: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        glow: '0 0 0 1px rgba(25,221,242,.35), 0 0 26px rgba(25,221,242,.18)',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050711;
+            --surface: #0B1020;
+            --surface-soft: #11182B;
+            --border: rgba(160, 180, 255, 0.16);
+            --cyan: #19DDF2;
+            --violet: #8B5CF6;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html { background: var(--bg); }
+        body {
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: #F5F7FF;
+            min-height: 100vh;
+        }
+        .num { font-variant-numeric: tabular-nums; }
+        .font-display { font-family: 'Space Grotesk', Sora, sans-serif; }
+
+        /* Ambient neon glow + subtle grid */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(60rem 40rem at 85% -10%, rgba(139, 92, 246, 0.20), transparent 60%),
+                radial-gradient(50rem 35rem at -10% 20%, rgba(25, 221, 242, 0.14), transparent 60%),
+                radial-gradient(40rem 30rem at 50% 110%, rgba(66, 107, 255, 0.12), transparent 60%);
+            pointer-events: none;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(160, 180, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(160, 180, 255, 0.05) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse at top, black, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at top, black, transparent 75%);
+            pointer-events: none;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(17, 24, 43, 0.85), rgba(11, 16, 32, 0.9));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .panel-soft {
+            background: rgba(17, 24, 43, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .kpi-card {
+            transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(25, 221, 242, 0.45);
+            box-shadow: 0 0 28px rgba(25, 221, 242, 0.12);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            min-height: 44px;
+            padding: .55rem 1.1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: .875rem;
+            color: #04060F;
+            background: linear-gradient(120deg, #19DDF2, #426BFF);
+            box-shadow: 0 0 0 1px rgba(25, 221, 242, .35), 0 0 22px rgba(25, 221, 242, .22);
+            transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(25,221,242,.6), 0 0 32px rgba(25,221,242,.4); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            min-height: 44px;
+            padding: .55rem 1.1rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            font-size: .875rem;
+            color: #F5F7FF;
+            background: transparent;
+            border: 1px solid var(--border);
+            transition: border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+        }
+        .btn-secondary:hover { border-color: rgba(25,221,242,.5); background: rgba(25,221,242,.08); color: #19DDF2; }
+
+        .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+            padding: .25rem .75rem;
+            border-radius: 9999px;
+            font-size: .75rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: #A5AEC4;
+            transition: border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+        }
+        .btn-sm:hover { border-color: rgba(25,221,242,.45); color: #19DDF2; background: rgba(25,221,242,.07); }
+        .btn-sm-danger { color: #FDA4AF; }
+        .btn-sm-danger:hover { border-color: rgba(244,63,94,.5); color: #FDA4AF; background: rgba(244,63,94,.1); }
+        .btn-sm-success { color: #6EE7B7; }
+        .btn-sm-success:hover { border-color: rgba(16,185,129,.5); color: #6EE7B7; background: rgba(16,185,129,.1); }
+
+        .field-label {
+            font-size: .75rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #A5AEC4;
+        }
+        .field-input {
+            width: 100%;
+            background: #0E1526;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: .6rem .85rem;
+            color: #F5F7FF;
+            font-size: .875rem;
+            outline: none;
+            transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+        }
+        .field-input::placeholder { color: #6B7690; }
+        .field-input:focus {
+            border-color: #19DDF2;
+            box-shadow: 0 0 0 3px rgba(25, 221, 242, .15);
+        }
+        select.field-input option { background: #0E1526; color: #F5F7FF; }
+        input[type="date"].field-input { color-scheme: dark; }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: .2rem .65rem;
+            border-radius: 9999px;
+            font-size: .72rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            background: rgba(160, 180, 255, .06);
+            color: #A5AEC4;
+            white-space: nowrap;
+        }
+        .chip-ok { border-color: rgba(25,221,242,.4); background: rgba(25,221,242,.1); color: #67E8F9; }
+        .chip-warn { border-color: rgba(217,70,239,.4); background: rgba(217,70,239,.1); color: #F0ABFC; }
+        .chip-danger { border-color: rgba(244,63,94,.45); background: rgba(244,63,94,.1); color: #FDA4AF; }
+        .chip-violet { border-color: rgba(139,92,246,.45); background: rgba(139,92,246,.12); color: #C4B5FD; }
+
+        .data-table { width: 100%; font-size: .875rem; border-collapse: separate; border-spacing: 0; }
+        .data-table thead th {
+            text-align: left;
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #A5AEC4;
+            padding: .85rem 1rem;
+            background: rgba(17, 24, 43, .6);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        .data-table tbody td {
+            padding: .85rem 1rem;
+            border-bottom: 1px solid rgba(160, 180, 255, 0.08);
+            vertical-align: middle;
+        }
+        .data-table tbody tr { transition: background .2s var(--ease); }
+        .data-table tbody tr:hover { background: rgba(25, 221, 242, .04); }
+        .data-table tbody tr:last-child td { border-bottom: 0; }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #19DDF2;
+        }
+        .section-label::before {
+            content: "";
+            width: 6px; height: 6px; border-radius: 9999px;
+            background: #19DDF2;
+            box-shadow: 0 0 12px #19DDF2;
+        }
+
+        /* Motion */
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { animation: riseIn .6s var(--ease) both; }
+        .reveal-1 { animation-delay: .05s; }
+        .reveal-2 { animation-delay: .12s; }
+        .reveal-3 { animation-delay: .19s; }
+        .reveal-4 { animation-delay: .26s; }
+        .reveal-5 { animation-delay: .33s; }
+
+        *:focus-visible {
+            outline: 2px solid #19DDF2;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .kpi-card:hover, .btn-primary:hover { transform: none; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #050711; }
+        ::-webkit-scrollbar-thumb { background: #1b2540; border-radius: 9999px; border: 2px solid #050711; }
+        ::-webkit-scrollbar-thumb:hover { background: #2a3760; }
+    </style>
+</head>
+<body class="antialiased">
+<div class="min-h-screen md:flex">
+    <aside class="md:w-64 md:min-h-screen shrink-0 border-b md:border-b-0 md:border-r border-[rgba(160,180,255,0.16)] bg-[#0B1020]/70 backdrop-blur-xl">
+        <div class="px-5 py-5 border-b border-[rgba(160,180,255,0.16)]">
+            <a href="/dashboard" class="flex items-center gap-3 group">
+                <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#19DDF2] to-[#8B5CF6] text-[#050711] font-display font-bold text-sm shadow-[0_0_22px_rgba(25,221,242,0.35)]">S</span>
+                <span>
+                    <span class="block text-sm font-display font-semibold tracking-tight text-[#F5F7FF] group-hover:text-[#19DDF2] transition-colors">SMART UMKM</span>
+                    <span class="block text-[11px] tracking-wide text-[#A5AEC4]">Modul Operasional</span>
+                </span>
+            </a>
+        </div>
+        <nav class="flex md:flex-col gap-1 p-3 overflow-x-auto text-sm">
+            {% set menu = [
+                ('operasional.dashboard', '/dashboard', 'Dashboard'),
+                ('operasional.penjualan', '/penjualan', 'Penjualan'),
+                ('operasional.riwayat', '/riwayat', 'Riwayat'),
+                ('operasional.produk', '/produk', 'Produk & Stok'),
+                ('operasional.piutang', '/piutang', 'Piutang'),
+                ('operasional.belanja', '/belanja', 'Daftar Belanja'),
+            ] %}
+            {% for endpoint, url, label in menu %}
+            <a href="{{ url }}"
+               class="whitespace-nowrap rounded-full px-4 py-2.5 transition-all duration-200 {{ 'bg-[#19DDF2]/10 text-[#19DDF2] font-medium border border-[#19DDF2]/35 shadow-[0_0_18px_rgba(25,221,242,0.12)]' if request.endpoint == endpoint else 'text-[#A5AEC4] border border-transparent hover:text-[#F5F7FF] hover:bg-white/5 hover:border-[rgba(160,180,255,0.16)]' }}">
+                {{ label }}
+            </a>
+            {% endfor %}
+            <div class="hidden md:block my-2 border-t border-[rgba(160,180,255,0.16)]"></div>
+            <a href="/"
+               class="whitespace-nowrap rounded-full px-4 py-2.5 text-[#A5AEC4] border border-[rgba(160,180,255,0.16)] hover:text-[#19DDF2] hover:border-[#19DDF2]/50 hover:bg-[#19DDF2]/5 transition-all duration-200">
+                &larr; AI Forecaster
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-8 min-w-0 max-w-[1280px] w-full">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="reveal mb-5 rounded-2xl border px-4 py-3 text-sm backdrop-blur {{ 'bg-rose-500/10 border-rose-400/40 text-rose-200' if category == 'error' else 'bg-cyan-500/10 border-cyan-400/40 text-cyan-100' }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

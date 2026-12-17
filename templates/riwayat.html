@@ -1,0 +1,41 @@
+{% extends "base_ops.html" %}
+{% block title %}Riwayat Penjualan{% endblock %}
+
+{% block content %}
+<div class="reveal mb-8">
+    <span class="section-label">Riwayat</span>
+    <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-3">Riwayat Penjualan</h1>
+    <p class="text-sm md:text-base text-[#A5AEC4] mt-2 max-w-xl">Data penjualan per item produk sesuai format Excel.</p>
+</div>
+
+<div class="panel reveal reveal-1 overflow-x-auto">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Product ID</th>
+                <th>Nama_Produk</th>
+                <th>Kategori_UMKM</th>
+                <th class="text-right">Harga_IDR</th>
+                <th class="text-right">Inventory</th>
+                <th class="text-right">Units Sold</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in riwayat %}
+            <tr>
+                <td class="whitespace-nowrap">{{ r.tanggal }}</td>
+                <td class="num">{{ r.produk_id }}</td>
+                <td class="font-medium text-[#F5F7FF]">{{ r.nama_produk }}</td>
+                <td>{{ r.kategori_umkm }}</td>
+                <td class="text-right num whitespace-nowrap">{{ r.harga_idr|rupiah }}</td>
+                <td class="text-right num">{{ r.inventory }}</td>
+                <td class="text-right num">{{ r.units_sold }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-[#A5AEC4] py-10">Belum ada riwayat penjualan.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

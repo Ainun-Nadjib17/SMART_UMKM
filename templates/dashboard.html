@@ -1,0 +1,48 @@
+{% extends "base_ops.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="reveal mb-8">
+    <span class="section-label">Ringkasan Harian</span>
+    <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-3">Dashboard</h1>
+    <p class="text-sm md:text-base text-[#A5AEC4] mt-2 max-w-xl">Ringkasan harian operasional toko. Pantau penjualan, utang, dan stok dalam satu tampilan.</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+    <div class="panel kpi-card reveal reveal-1 p-5 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#19DDF2]/20 blur-2xl pointer-events-none"></div>
+        <p class="text-xs tracking-wide uppercase text-[#A5AEC4]">Penjualan Hari Ini</p>
+        <p class="font-display text-2xl font-bold mt-2 num text-[#F5F7FF]">{{ kpi.penjualan_hari_ini|rupiah }}</p>
+    </div>
+    <div class="panel kpi-card reveal reveal-2 p-5 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#426BFF]/25 blur-2xl pointer-events-none"></div>
+        <p class="text-xs tracking-wide uppercase text-[#A5AEC4]">Penjualan Bulan Ini</p>
+        <p class="font-display text-2xl font-bold mt-2 num text-[#F5F7FF]">{{ kpi.penjualan_bulan_ini|rupiah }}</p>
+    </div>
+    <div class="panel kpi-card reveal reveal-3 p-5 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#8B5CF6]/25 blur-2xl pointer-events-none"></div>
+        <p class="text-xs tracking-wide uppercase text-[#A5AEC4]">Total Utang (Piutang)</p>
+        <p class="font-display text-2xl font-bold mt-2 num text-[#F5F7FF]">{{ kpi.total_utang|rupiah }}</p>
+    </div>
+    <div class="panel kpi-card reveal reveal-4 p-5 relative overflow-hidden {{ 'border-[#D946EF]/45 shadow-[0_0_26px_rgba(217,70,239,0.14)]' if kpi.stok_menipis > 0 else '' }}">
+        <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full {{ 'bg-[#D946EF]/25' if kpi.stok_menipis > 0 else 'bg-[#19DDF2]/20' }} blur-2xl pointer-events-none"></div>
+        <p class="text-xs tracking-wide uppercase text-[#A5AEC4]">Produk Stok Menipis / Habis</p>
+        <p class="font-display text-2xl font-bold mt-2 num text-[#F5F7FF]">
+            {{ kpi.stok_menipis }} produk
+            {% if kpi.stok_menipis > 0 %}
+            <span class="ml-1 chip chip-warn align-middle">perlu dicek</span>
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="panel reveal reveal-5 p-5 md:p-6">
+    <h2 class="font-display text-lg font-semibold mb-4">Aksi Cepat</h2>
+    <div class="flex flex-wrap gap-3">
+        <a href="/penjualan#form" class="btn-primary">Tambah Penjualan</a>
+        <a href="/produk" class="btn-secondary">Lihat Stok</a>
+        <a href="/piutang" class="btn-secondary">Piutang</a>
+        <a href="/belanja" class="btn-secondary">Belanja</a>
+    </div>
+</div>
+{% endblock %}

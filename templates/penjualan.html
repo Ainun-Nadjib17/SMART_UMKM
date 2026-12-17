@@ -1,0 +1,166 @@
+{% extends "base_ops.html" %}
+{% block title %}Penjualan{% endblock %}
+
+{% block content %}
+<div class="reveal mb-8">
+    <span class="section-label">Transaksi</span>
+    <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-3">Penjualan</h1>
+    <p class="text-sm md:text-base text-[#A5AEC4] mt-2 max-w-xl">Catat transaksi penjualan harian. Stok produk berkurang otomatis.</p>
+</div>
+
+{% if edit %}
+{# Form Edit Penjualan #}
+<div id="form" class="panel reveal reveal-1 p-5 md:p-6 mb-6">
+    <h2 class="font-display text-lg font-semibold mb-4">Edit Penjualan #{{ edit.id }}</h2>
+    <form method="post" action="/penjualan/{{ edit.id }}/edit" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Tanggal</span>
+            <input type="date" name="tanggal" value="{{ edit.tanggal }}" required class="field-input">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Pembayaran</span>
+            <select name="pembayaran" class="field-input">
+                {% for opsi in ['Tunai', 'QRIS', 'Transfer', 'Tempo/Kasbon'] %}
+                <option value="{{ opsi }}" {{ 'selected' if edit.pembayaran == opsi }}>{{ opsi }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Status</span>
+            <select name="status" class="field-input">
+                {% for opsi in ['Lunas', 'Belum Lunas'] %}
+                <option value="{{ opsi }}" {{ 'selected' if edit.status == opsi }}>{{ opsi }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Catatan</span>
+            <input type="text" name="catatan" value="{{ edit.catatan or '' }}" class="field-input">
+        </label>
+        <div class="flex items-end gap-2">
+            <button type="submit" class="btn-primary">Simpan</button>
+            <a href="/penjualan" class="btn-secondary">Batal</a>
+        </div>
+    </form>
+</div>
+{% else %}
+{# Form Tambah Penjualan #}
+<div id="form" class="panel reveal reveal-1 p-5 md:p-6 mb-6">
+    <h2 class="font-display text-lg font-semibold mb-4">Tambah Penjualan</h2>
+    <form method="post" action="/penjualan" class="text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <label class="flex flex-col gap-1.5">
+                <span class="field-label">Tanggal</span>
+                <input type="date" name="tanggal" value="{{ today }}" required class="field-input">
+            </label>
+            <label class="flex flex-col gap-1.5">
+                <span class="field-label">Pembayaran</span>
+                <select name="pembayaran" id="pembayaran" onchange="toggleTempo()" class="field-input">
+                    {% for opsi in ['Tunai', 'QRIS', 'Transfer', 'Tempo/Kasbon'] %}
+                    <option value="{{ opsi }}">{{ opsi }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+                <span class="field-label">Catatan</span>
+                <input type="text" name="catatan" class="field-input">
+            </label>
+        </div>
+
+        <div id="tempo-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <label class="flex flex-col gap-1.5">
+                <span class="field-label">Nama Pelanggan (untuk Piutang)</span>
+                <input type="text" name="pelanggan" class="field-input">
+            </label>
+            <label class="flex flex-col gap-1.5">
+                <span class="field-label">Jatuh Tempo</span>
+                <input type="date" name="jatuh_tempo" class="field-input">
+            </label>
+        </div>
+
+        <p class="field-label mb-2">Produk</p>
+        <div id="item-rows" class="space-y-2.5 mb-3">
+            <div class="item-row flex flex-wrap gap-2 items-center">
+                <select name="produk_id" onchange="hitungTotal()" class="field-input flex-1 min-w-48">
+                    {% for p in produk_list %}
+                    <option value="{{ p.id }}" data-harga="{{ p.harga_jual }}">{{ p.nama }} (stok {{ p.stok }})</option>
+                    {% endfor %}
+                </select>
+                <input type="number" name="qty" min="1" value="1" oninput="hitungTotal()" class="qty field-input w-24 num">
+                <button type="button" onclick="this.closest('.item-row').remove(); hitungTotal()" class="btn-sm btn-sm-danger" aria-label="Hapus item">&times;</button>
+            </div>
+        </div>
+        <button type="button" onclick="tambahBaris()" class="btn-sm mb-4">+ Tambah Item</button>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(160,180,255,0.16)] pt-4">
+            <p class="text-sm text-[#A5AEC4]">Estimasi Total: <span id="total" class="font-display text-lg font-semibold num text-[#19DDF2]">Rp 0</span></p>
+            <button type="submit" class="btn-primary">Simpan Penjualan</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel reveal reveal-2 overflow-x-auto">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th class="text-right">Total</th>
+                <th>Pembayaran</th>
+                <th>Status</th>
+                <th class="text-right">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in penjualan %}
+            <tr>
+                <td class="whitespace-nowrap">{{ p.tanggal }}</td>
+                <td class="text-right num whitespace-nowrap font-medium">{{ p.total|rupiah }}</td>
+                <td>{{ p.pembayaran }}</td>
+                <td>
+                    <span class="chip {{ 'chip-ok' if p.status == 'Lunas' else 'chip-danger' }}">{{ p.status }}</span>
+                </td>
+                <td class="text-right whitespace-nowrap">
+                    <a href="/penjualan?edit={{ p.id }}#form" class="btn-sm">Edit</a>
+                    <form method="post" action="/penjualan/{{ p.id }}/hapus" class="inline" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                        <button type="submit" class="btn-sm btn-sm-danger">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-[#A5AEC4] py-10">Belum ada data penjualan.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if not edit %}
+<script>
+function tambahBaris() {
+    const rows = document.getElementById('item-rows');
+    const first = rows.querySelector('.item-row');
+    if (!first) return;
+    const clone = first.cloneNode(true);
+    clone.querySelector('input.qty').value = 1;
+    rows.appendChild(clone);
+    hitungTotal();
+}
+function hitungTotal() {
+    let total = 0;
+    document.querySelectorAll('#item-rows .item-row').forEach(function (row) {
+        const sel = row.querySelector('select[name="produk_id"]');
+        const qty = parseInt(row.querySelector('input.qty').value) || 0;
+        const harga = parseFloat(sel.getAttribute('data-harga')) || 0;
+        total += harga * qty;
+    });
+    document.getElementById('total').textContent = 'Rp ' + Math.round(total).toLocaleString('id-ID');
+}
+function toggleTempo() {
+    const tempo = document.getElementById('pembayaran').value === 'Tempo/Kasbon';
+    document.getElementById('tempo-fields').classList.toggle('hidden', !tempo);
+    document.getElementById('tempo-fields').classList.toggle('grid', tempo);
+}
+hitungTotal();
+</script>
+{% endif %}
+{% endblock %}

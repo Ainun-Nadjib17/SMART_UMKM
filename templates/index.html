@@ -6,38 +6,277 @@
     <title>SmartUMKM — AI Business Assistant</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050711;
+            --surface: #0B1020;
+            --surface-soft: #11182B;
+            --border: rgba(160, 180, 255, 0.16);
+            --cyan: #19DDF2;
+            --violet: #8B5CF6;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html { background: var(--bg); }
+        body {
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: #F5F7FF;
+            min-height: 100vh;
+        }
+        .font-display { font-family: 'Space Grotesk', Sora, sans-serif; }
+        .num { font-variant-numeric: tabular-nums; }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(60rem 40rem at 90% -15%, rgba(139, 92, 246, 0.22), transparent 60%),
+                radial-gradient(50rem 35rem at -10% 15%, rgba(25, 221, 242, 0.15), transparent 60%),
+                radial-gradient(42rem 30rem at 50% 110%, rgba(66, 107, 255, 0.13), transparent 60%);
+            pointer-events: none;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(160, 180, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(160, 180, 255, 0.05) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse at top, black, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at top, black, transparent 75%);
+            pointer-events: none;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(17, 24, 43, 0.85), rgba(11, 16, 32, 0.9));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .panel-hover { transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease); }
+        .panel-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(25, 221, 242, 0.45);
+            box-shadow: 0 0 28px rgba(25, 221, 242, 0.12);
+        }
+
+        .navbar {
+            background: rgba(5, 7, 17, 0.72);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+            min-height: 44px; padding: .55rem 1.15rem; border-radius: 9999px;
+            font-weight: 600; font-size: .84rem; color: #04060F;
+            background: linear-gradient(120deg, #19DDF2, #426BFF);
+            box-shadow: 0 0 0 1px rgba(25, 221, 242, .35), 0 0 22px rgba(25, 221, 242, .22);
+            transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+            cursor: pointer;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(25,221,242,.6), 0 0 32px rgba(25,221,242,.4); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+
+        .btn-secondary {
+            display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+            min-height: 44px; padding: .55rem 1.15rem; border-radius: 9999px;
+            font-weight: 500; font-size: .84rem; color: #F5F7FF;
+            background: transparent; border: 1px solid var(--border);
+            transition: border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+            cursor: pointer;
+        }
+        .btn-secondary:hover { border-color: rgba(25,221,242,.5); background: rgba(25,221,242,.08); color: #19DDF2; }
+
+        .field-label {
+            font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #A5AEC4;
+        }
+        .field-input {
+            width: 100%; background: #0E1526; border: 1px solid var(--border);
+            border-radius: 12px; padding: .6rem .85rem; color: #F5F7FF; font-size: .875rem;
+            outline: none; transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+        }
+        .field-input::placeholder { color: #6B7690; }
+        .field-input:focus { border-color: #19DDF2; box-shadow: 0 0 0 3px rgba(25, 221, 242, .15); }
+        select.field-input option { background: #0E1526; color: #F5F7FF; }
+
+        .chip {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .3rem .75rem; border-radius: 9999px;
+            font-size: .72rem; font-weight: 500;
+            border: 1px solid var(--border);
+            background: rgba(160, 180, 255, .06);
+            color: #A5AEC4; white-space: nowrap;
+        }
+        .chip-cyan { border-color: rgba(25,221,242,.4); background: rgba(25,221,242,.1); color: #67E8F9; }
+
+        .section-label {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #19DDF2;
+        }
+        .section-label::before {
+            content: ""; width: 6px; height: 6px; border-radius: 9999px;
+            background: #19DDF2; box-shadow: 0 0 12px #19DDF2;
+        }
+
+        /* Table */
+        table.smart-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .875rem; }
+        table.smart-table thead th {
+            text-align: left; font-size: .7rem; font-weight: 600; letter-spacing: .08em;
+            text-transform: uppercase; color: #A5AEC4;
+            padding: .85rem 1rem; background: rgba(17, 24, 43, .6);
+            border-bottom: 1px solid var(--border); white-space: nowrap;
+        }
+        table.smart-table tbody td { padding: .85rem 1rem; vertical-align: middle; }
+
+        /* Override classes produced by the existing JavaScript so dynamic rows stay in the dark theme */
+        #recommendation-table td { border-bottom: 1px solid rgba(160, 180, 255, 0.08); }
+        #recommendation-table tr:last-child td { border-bottom: 0; }
+        #recommendation-table tr:hover, #decision-logs:hover { background: transparent !important; }
+        .text-slate-900 { color: #F5F7FF !important; }
+        .text-slate-800 { color: #E8ECFF !important; }
+        .text-slate-700 { color: #D5DCF0 !important; }
+        .text-slate-600 { color: #C3CCE2 !important; }
+        .text-slate-500 { color: #A5AEC4 !important; }
+        .text-slate-400 { color: #7F8BA6 !important; }
+        .text-indigo-600 { color: #8B9CFF !important; }
+        .text-emerald-600, .text-emerald-700 { color: #67E8F9 !important; }
+        .text-rose-600 { color: #FDA4AF !important; }
+        .bg-white { background: #0E1526 !important; }
+        .bg-slate-50 { background: rgba(17, 24, 43, .55) !important; }
+        .bg-slate-100 { background: rgba(17, 24, 43, .8) !important; }
+        .bg-slate-200 { background: rgba(160, 180, 255, .12) !important; }
+        .bg-slate-900 { background: #0B1020 !important; }
+        .bg-slate-800 { background: #11182B !important; }
+        .border-slate-200, .border-slate-300, .border-slate-700 { border-color: var(--border) !important; }
+        .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(160, 180, 255, 0.08) !important; }
+        .bg-emerald-50 { background: rgba(25,221,242,.08) !important; }
+        .bg-emerald-100 { background: rgba(25,221,242,.14) !important; }
+        .bg-indigo-50 { background: rgba(139,92,246,.12) !important; }
+        .bg-indigo-600 { background: linear-gradient(120deg, #8B5CF6, #426BFF) !important; }
+        .bg-emerald-600 { background: linear-gradient(120deg, #19DDF2, #426BFF) !important; color: #04060F !important; }
+        .bg-rose-100 { background: rgba(244,63,94,.16) !important; }
+        .bg-amber-100 { background: rgba(217,70,239,.16) !important; }
+        .hover\:bg-emerald-100:hover { background: rgba(25,221,242,.18) !important; }
+        .hover\:bg-indigo-100:hover { background: rgba(139,92,246,.2) !important; }
+        .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-300:hover { background: rgba(160, 180, 255, .1) !important; }
+        .hover\:bg-slate-800:hover { background: #1a2440 !important; }
+        .hover\:bg-emerald-700:hover { filter: brightness(1.12); }
+        .hover\:text-rose-600:hover { color: #FDA4AF !important; }
+        .hover\:text-white:hover { color: #19DDF2 !important; }
+        .border-emerald-200 { border-color: rgba(25,221,242,.35) !important; }
+        .border-indigo-200 { border-color: rgba(139,92,246,.4) !important; }
+        .text-emerald-400 { color: #67E8F9 !important; }
+        .text-emerald-500 { color: #19DDF2 !important; }
+        .bg-emerald-500 { background: linear-gradient(135deg, #19DDF2, #8B5CF6) !important; color: #050711 !important; }
+
+        /* Chat */
+        #chatbot-window { background: #0B1020; border: 1px solid var(--border); box-shadow: 0 22px 60px rgba(0,0,0,.55), 0 0 40px rgba(139,92,246,.16); }
+        #chat-messages { background: rgba(5, 7, 17, .65); }
+        #chat-messages > div:not(.flex) { line-height: 1.55; }
+
+        /* Motion */
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { animation: riseIn .6s var(--ease) both; }
+        .reveal-1 { animation-delay: .05s; }
+        .reveal-2 { animation-delay: .12s; }
+        .reveal-3 { animation-delay: .19s; }
+        .reveal-4 { animation-delay: .26s; }
+        .reveal-5 { animation-delay: .33s; }
+        .reveal-6 { animation-delay: .4s; }
+
+        *:focus-visible { outline: 2px solid #19DDF2; outline-offset: 2px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .panel-hover:hover, .btn-primary:hover { transform: none; }
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #050711; }
+        ::-webkit-scrollbar-thumb { background: #1b2540; border-radius: 9999px; border: 2px solid #050711; }
+        ::-webkit-scrollbar-thumb:hover { background: #2a3760; }
+    </style>
+    <script>
+        // Design-only theme for Chart.js without touching the existing script block.
+        if (window.Chart) {
+            Chart.defaults.color = '#A5AEC4';
+            Chart.defaults.borderColor = 'rgba(160, 180, 255, 0.12)';
+            Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+            if (Chart.defaults.plugins && Chart.defaults.plugins.legend && Chart.defaults.plugins.legend.labels) {
+                Chart.defaults.plugins.legend.labels.color = '#E8ECFF';
+            }
+            Chart.register({
+                id: 'smartTheme',
+                beforeUpdate(chart) {
+                    chart.data.datasets.forEach((ds) => {
+                        const label = ds.label || '';
+                        if (label.includes('Historis')) {
+                            ds.borderColor = '#19DDF2';
+                            ds.backgroundColor = 'rgba(25, 221, 242, 0.12)';
+                            ds.pointBackgroundColor = '#19DDF2';
+                            ds.pointBorderColor = '#19DDF2';
+                        } else if (label.includes('Prediksi')) {
+                            ds.borderColor = '#8B5CF6';
+                            ds.backgroundColor = 'rgba(139, 92, 246, 0.16)';
+                            ds.pointBackgroundColor = '#C4B5FD';
+                            ds.pointBorderColor = '#8B5CF6';
+                        }
+                    });
+                }
+            });
+        }
+    </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="antialiased">
 
     <!-- Navbar -->
-    <nav class="bg-slate-900 text-white px-6 py-4 shadow-md flex flex-col sm:flex-row justify-between items-center gap-3">
+    <nav class="navbar sticky top-0 z-30 px-5 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
         <div class="flex items-center gap-3">
-            <div class="bg-emerald-500 text-slate-900 font-bold px-2.5 py-1 rounded-lg text-lg">AI</div>
+            <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#19DDF2] to-[#8B5CF6] text-[#050711] font-display font-bold text-sm shadow-[0_0_22px_rgba(25,221,242,0.35)]">AI</div>
             <div>
-                <h1 class="text-xl font-bold tracking-tight">SmartUMKM <span class="text-emerald-400 font-normal text-sm">| Business Assistant</span></h1>
-                <p class="text-xs text-slate-400">AI Prediksi & Rekomendasi • Manusia Eksekusi Keputusan</p>
+                <h1 class="font-display text-lg md:text-xl font-bold tracking-tight text-[#F5F7FF]">SmartUMKM <span class="bg-gradient-to-r from-[#19DDF2] to-[#8B5CF6] bg-clip-text text-transparent font-medium text-xs md:text-sm">| Business Assistant</span></h1>
+                <p class="text-[11px] md:text-xs text-[#A5AEC4]">AI Prediksi &amp; Rekomendasi • Manusia Eksekusi Keputusan</p>
             </div>
         </div>
-        <div class="text-right">
-            <span class="bg-slate-800 border border-slate-700 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-medium">
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span class="chip chip-cyan">
                 Model LightGBM Aktif • Akurasi Mingguan: <b id="badge-akurasi">80.35%</b>
             </span>
+            <a href="/dashboard" class="btn-secondary !min-h-[40px] !px-4 !py-1.5 !text-xs">Dashboard Operasional &rarr;</a>
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <main class="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 md:py-10 space-y-6 md:space-y-8">
 
         <!-- Bar Upload Data Penjualan CSV / Excel -->
-        <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <section class="panel reveal reveal-1 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-                <h2 class="text-base font-bold text-slate-900">Sumber Data Historis Penjualan (CSV / Excel)</h2>
-                <p class="text-xs text-slate-500">Unggah rekapan penjualan harian toko Anda untuk diperbarui otomatis oleh AI.</p>
+                <span class="section-label">Sumber Data</span>
+                <h2 class="font-display text-lg md:text-xl font-bold text-[#F5F7FF] mt-2">Sumber Data Historis Penjualan (CSV / Excel)</h2>
+                <p class="text-xs md:text-sm text-[#A5AEC4] mt-1">Unggah rekapan penjualan harian toko Anda untuk diperbarui otomatis oleh AI.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-                <a href="/api/download-template" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl border border-slate-300 transition">
+                <a href="/api/download-template" class="btn-secondary !min-h-[42px] !px-4 !py-2 !text-xs">
                     ⬇ Download Template Excel
                 </a>
-                <label class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer transition shadow-sm">
+                <label class="btn-primary !min-h-[42px] !px-4 !py-2 !text-xs cursor-pointer">
                     ⬆ Upload Data Penjualan
                     <input type="file" id="csvFileInput" accept=".csv, .xlsx, .xls" class="hidden" onchange="uploadCSV(this)">
                 </label>
@@ -45,51 +284,55 @@
         </section>
 
         <!-- KPI Summary Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <p class="text-sm text-slate-500 font-medium">Proyeksi Omzet 7 Hari ke Depan</p>
-                <h2 id="kpi-omzet" class="text-3xl font-bold text-slate-900 mt-2">Rp 0</h2>
-                <p class="text-xs text-emerald-600 mt-2">Berdasarkan prediksi permintaan AI</p>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            <div class="panel panel-hover reveal reveal-2 p-6 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#19DDF2]/20 blur-2xl pointer-events-none"></div>
+                <p class="text-sm text-[#A5AEC4] font-medium">Proyeksi Omzet 7 Hari ke Depan</p>
+                <h2 id="kpi-omzet" class="font-display text-3xl md:text-4xl font-bold text-[#F5F7FF] mt-2 num">Rp 0</h2>
+                <p class="text-xs text-[#67E8F9] mt-2">Berdasarkan prediksi permintaan AI</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <p class="text-sm text-slate-500 font-medium">Produk Status Stok Kritis</p>
-                <h2 id="kpi-kritis" class="text-3xl font-bold text-rose-600 mt-2">0 Produk</h2>
-                <p class="text-xs text-slate-500 mt-2">Estimasi habis dalam ≤ 3 hari</p>
+            <div class="panel panel-hover reveal reveal-3 p-6 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#D946EF]/20 blur-2xl pointer-events-none"></div>
+                <p class="text-sm text-[#A5AEC4] font-medium">Produk Status Stok Kritis</p>
+                <h2 id="kpi-kritis" class="font-display text-3xl md:text-4xl font-bold text-[#FDA4AF] mt-2 num">0 Produk</h2>
+                <p class="text-xs text-[#A5AEC4] mt-2">Estimasi habis dalam ≤ 3 hari</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <p class="text-sm text-slate-500 font-medium">Total Saran Restock AI</p>
-                <h2 id="kpi-restock" class="text-3xl font-bold text-indigo-600 mt-2">0 Unit</h2>
-                <p class="text-xs text-slate-500 mt-2">Menunggu persetujuan pemilik usaha</p>
+            <div class="panel panel-hover reveal reveal-4 p-6 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#8B5CF6]/25 blur-2xl pointer-events-none"></div>
+                <p class="text-sm text-[#A5AEC4] font-medium">Total Saran Restock AI</p>
+                <h2 id="kpi-restock" class="font-display text-3xl md:text-4xl font-bold text-[#C4B5FD] mt-2 num">0 Unit</h2>
+                <p class="text-xs text-[#A5AEC4] mt-2">Menunggu persetujuan pemilik usaha</p>
             </div>
         </section>
 
         <!-- Grafik Prediksi Penjualan -->
-        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <section class="panel reveal reveal-5 p-5 md:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900">Proyeksi Penjualan Produk (14 Hari Historis vs 7 Hari Prediksi AI)</h3>
-                    <p class="text-sm text-slate-500">Pilih produk untuk melihat tren permintaan dan faktor keputusan AI</p>
+                    <span class="section-label">Proyeksi AI</span>
+                    <h3 class="font-display text-lg md:text-xl font-bold text-[#F5F7FF] mt-2">Proyeksi Penjualan Produk (14 Hari Historis vs 7 Hari Prediksi AI)</h3>
+                    <p class="text-sm text-[#A5AEC4] mt-1">Pilih produk untuk melihat tren permintaan dan faktor keputusan AI</p>
                 </div>
-                <select id="product-selector" onchange="updateChart()" class="bg-slate-100 border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                </select>
+                <select id="product-selector" onchange="updateChart()" class="field-input sm:w-64"></select>
             </div>
-            <div class="h-72">
+            <div class="h-72 rounded-2xl border border-[rgba(160,180,255,0.12)] bg-[#0E1526]/60 p-3">
                 <canvas id="salesChart"></canvas>
             </div>
         </section>
 
         <!-- Human-in-the-Loop Action Center -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+        <section class="panel reveal reveal-6 overflow-hidden">
+            <div class="p-5 md:p-6 border-b border-[rgba(160,180,255,0.16)] flex justify-between items-center">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900">Pusat Rekomendasi Stok & Keputusan Bisnis</h3>
-                    <p class="text-sm text-slate-500">AI menghitung kebutuhan stok optimal; Anda memegang kendali penuh atas order supplier.</p>
+                    <span class="section-label">Human in the Loop</span>
+                    <h3 class="font-display text-lg md:text-xl font-bold text-[#F5F7FF] mt-2">Pusat Rekomendasi Stok &amp; Keputusan Bisnis</h3>
+                    <p class="text-sm text-[#A5AEC4] mt-1">AI menghitung kebutuhan stok optimal; Anda memegang kendali penuh atas order supplier.</p>
                 </div>
             </div>
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
+                <table class="smart-table text-left">
                     <thead>
-                        <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                        <tr>
                             <th class="py-3.5 px-6">Produk UMKM</th>
                             <th class="py-3.5 px-4">Stok Gudang</th>
                             <th class="py-3.5 px-4">Prediksi 7 Hari</th>
@@ -98,38 +341,38 @@
                             <th class="py-3.5 px-6 text-right">Keputusan Anda</th>
                         </tr>
                     </thead>
-                    <tbody id="recommendation-table" class="divide-y divide-slate-100 text-sm">
+                    <tbody id="recommendation-table" class="text-sm">
                     </tbody>
                 </table>
             </div>
         </section>
 
         <!-- Log Keputusan Bisnis -->
-        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-            <h3 class="text-base font-bold text-slate-900 mb-3">Riwayat Keputusan Pemilik Usaha (Audit Log)</h3>
-            <div id="decision-logs" class="space-y-2 text-sm text-slate-600">
-                <p class="text-slate-400 italic">Belum ada keputusan yang diambil pada sesi ini.</p>
+        <section class="panel reveal p-5 md:p-6">
+            <h3 class="font-display text-base md:text-lg font-bold text-[#F5F7FF] mb-3">Riwayat Keputusan Pemilik Usaha (Audit Log)</h3>
+            <div id="decision-logs" class="space-y-2 text-sm text-[#A5AEC4]">
+                <p class="text-[#7F8BA6] italic">Belum ada keputusan yang diambil pada sesi ini.</p>
             </div>
         </section>
 
     </main>
 
     <!-- Modal Ubah Jumlah Order (Human Override) -->
-    <div id="overrideModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-            <h4 class="text-lg font-bold text-slate-900">Sesuaikan Jumlah Order Supplier</h4>
-            <p id="modal-product-name" class="text-sm text-slate-600 font-medium"></p>
+    <div id="overrideModal" class="fixed inset-0 bg-[#050711]/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="panel max-w-md w-full p-6 shadow-[0_25px_70px_rgba(0,0,0,0.6)] space-y-4" style="background:#0E1526;">
+            <h4 class="font-display text-lg font-bold text-[#F5F7FF]">Sesuaikan Jumlah Order Supplier</h4>
+            <p id="modal-product-name" class="text-sm text-[#67E8F9] font-medium"></p>
             <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Jumlah Unit Final (Keputusan Anda)</label>
-                <input type="number" id="modal-qty" class="w-full border border-slate-300 rounded-xl px-4 py-2 text-base font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+                <label class="field-label block mb-1.5">Jumlah Unit Final (Keputusan Anda)</label>
+                <input type="number" id="modal-qty" class="field-input num !text-base !font-bold">
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Catatan / Alasan Bisnis (Opsional)</label>
-                <input type="text" id="modal-note" placeholder="Contoh: Budget dialihkan ke produk terlaris" class="w-full border border-slate-300 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                <label class="field-label block mb-1.5">Catatan / Alasan Bisnis (Opsional)</label>
+                <input type="text" id="modal-note" placeholder="Contoh: Budget dialihkan ke produk terlaris" class="field-input">
             </div>
             <div class="flex justify-end gap-2 pt-2">
-                <button onclick="tutupModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
-                <button onclick="submitOverride()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Simpan Keputusan</button>
+                <button onclick="tutupModal()" class="btn-secondary !min-h-[40px] !px-4 !py-2 !text-xs">Batal</button>
+                <button onclick="submitOverride()" class="btn-primary !min-h-[40px] !px-4 !py-2 !text-xs">Simpan Keputusan</button>
             </div>
         </div>
     </div>
@@ -139,49 +382,49 @@
     <!-- ========================================================== -->
     <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
         <!-- Jendela Chat (Hidden secara default) -->
-        <div id="chatbot-window" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+        <div id="chatbot-window" class="hidden mb-3 w-80 sm:w-96 rounded-2xl overflow-hidden flex flex-col">
             <!-- Header Chatbot -->
-            <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">
+            <div class="px-4 py-3.5 flex items-center justify-between border-b border-[rgba(160,180,255,0.16)] bg-[#11182B]">
                 <div class="flex items-center gap-2.5">
-                    <span class="bg-emerald-500 text-slate-950 font-extrabold text-xs px-2 py-0.5 rounded-md">AI</span>
+                    <span class="bg-gradient-to-br from-[#19DDF2] to-[#8B5CF6] text-[#050711] font-display font-bold text-xs px-2 py-0.5 rounded-md">AI</span>
                     <div>
-                        <h4 class="text-sm font-bold leading-tight">SmartUMKM Advisor</h4>
-                        <p class="text-[11px] text-emerald-400">Terhubung ke Data Prediksi Toko</p>
+                        <h4 class="text-sm font-display font-bold leading-tight text-[#F5F7FF]">SmartUMKM Advisor</h4>
+                        <p class="text-[11px] text-[#67E8F9]">Terhubung ke Data Prediksi Toko</p>
                     </div>
                 </div>
-                <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white text-lg font-bold px-1">&times;</button>
+                <button onclick="toggleChatbot()" class="text-[#A5AEC4] hover:text-white text-lg font-bold px-1">&times;</button>
             </div>
 
             <!-- Area Percakapan -->
-            <div id="chat-messages" class="p-4 h-80 overflow-y-auto space-y-3 bg-slate-50 text-sm">
-                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-sm">
-                    Halo! Saya <b>AI Business Advisor</b>. Saya sudah membaca data prediksi stok & penjualan toko Anda. Ada yang ingin didiskusikan?
+            <div id="chat-messages" class="p-4 h-80 overflow-y-auto space-y-3 text-sm">
+                <div class="bg-[#0E1526] border border-[rgba(160,180,255,0.16)] rounded-2xl rounded-tl-none p-3 text-[#D5DCF0] shadow-sm">
+                    Halo! Saya <b>AI Business Advisor</b>. Saya sudah membaca data prediksi stok &amp; penjualan toko Anda. Ada yang ingin didiskusikan?
                 </div>
                 <!-- Quick Action Prompt -->
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="kirimPertanyaanCepat('')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium px-2.5 py-1.5 rounded-xl transition">
+                    <button onclick="kirimPertanyaanCepat('')" class="bg-[#19DDF2]/10 hover:bg-[#19DDF2]/20 text-[#67E8F9] border border-[#19DDF2]/35 text-xs font-medium px-2.5 py-1.5 rounded-full transition">
                         ✨ Briefing Strategi Minggu Ini
                     </button>
-                    <button onclick="kirimPertanyaanCepat('Produk mana yang paling mendesak dibelanjakan dan berapa total modalnya?')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-medium px-2.5 py-1.5 rounded-xl transition">
+                    <button onclick="kirimPertanyaanCepat('Produk mana yang paling mendesak dibelanjakan dan berapa total modalnya?')" class="bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/25 text-[#C4B5FD] border border-[#8B5CF6]/40 text-xs font-medium px-2.5 py-1.5 rounded-full transition">
                         💰 Hitung Prioritas Modal
                     </button>
                 </div>
             </div>
 
             <!-- Input Pesan -->
-            <div class="p-3 bg-white border-t border-slate-200 flex gap-2">
-                <input type="text" id="chat-input" placeholder="Tanya strategi stok / omzet..." 
+            <div class="p-3 border-t border-[rgba(160,180,255,0.16)] flex gap-2 bg-[#0B1020]">
+                <input type="text" id="chat-input" placeholder="Tanya strategi stok / omzet..."
                     onkeypress="if(event.key === 'Enter') kirimChat()"
-                    class="flex-1 bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <button onclick="kirimChat()" id="chat-send-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                    class="field-input !flex-1 !rounded-full !px-3.5 !py-2 !text-xs">
+                <button onclick="kirimChat()" id="chat-send-btn" class="btn-primary !min-h-[38px] !px-4 !py-2 !text-xs">
                     Kirim
                 </button>
             </div>
         </div>
 
         <!-- Tombol Bubble Floating -->
-        <button onclick="toggleChatbot()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-3.5 rounded-full shadow-lg border border-slate-700 flex items-center gap-2.5 transition transform hover:scale-105">
-            <span class="bg-emerald-500 text-slate-950 font-extrabold text-xs px-2 py-0.5 rounded-full">AI</span>
+        <button onclick="toggleChatbot()" class="bg-gradient-to-r from-[#19DDF2] to-[#8B5CF6] text-[#050711] px-4 py-3.5 rounded-full shadow-[0_0_26px_rgba(25,221,242,0.35)] border border-[#19DDF2]/40 flex items-center gap-2.5 transition transform hover:scale-105">
+            <span class="bg-[#050711] text-[#19DDF2] font-extrabold text-xs px-2 py-0.5 rounded-full">AI</span>
             <span class="text-sm font-semibold">Tanya AI Advisor</span>
         </button>
     </div>

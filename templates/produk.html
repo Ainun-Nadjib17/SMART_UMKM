@@ -1,0 +1,88 @@
+{% extends "base_ops.html" %}
+{% block title %}Produk & Stok{% endblock %}
+
+{% block content %}
+<div class="reveal mb-8">
+    <span class="section-label">Inventaris</span>
+    <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-3">Produk &amp; Stok</h1>
+    <p class="text-sm md:text-base text-[#A5AEC4] mt-2 max-w-xl">Kelola data barang dagangan, harga, dan stok.</p>
+</div>
+
+<div id="form" class="panel reveal reveal-1 p-5 md:p-6 mb-6">
+    <h2 class="font-display text-lg font-semibold mb-4">{{ 'Edit Produk' if edit else 'Tambah Produk' }}</h2>
+    <form method="post" action="{{ '/produk/' ~ edit.id ~ '/edit' if edit else '/produk' }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 text-sm">
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Nama</span>
+            <input type="text" name="nama" value="{{ edit.nama if edit else '' }}" required class="field-input">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Kategori</span>
+            <input type="text" name="kategori" list="kategori-list" value="{{ edit.kategori if edit and edit.kategori else '' }}" placeholder="mis. Minuman" class="field-input">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Stok</span>
+            <input type="number" name="stok" min="0" value="{{ edit.stok if edit else 0 }}" required class="field-input num">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Harga Beli</span>
+            <input type="number" name="harga_beli" min="0" step="any" value="{{ edit.harga_beli if edit else 0 }}" required class="field-input num">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Harga Jual</span>
+            <input type="number" name="harga_jual" min="0" step="any" value="{{ edit.harga_jual if edit else 0 }}" required class="field-input num">
+        </label>
+        <div class="flex items-end gap-2">
+            <button type="submit" class="btn-primary">Simpan</button>
+            {% if edit %}<a href="/produk" class="btn-secondary">Batal</a>{% endif %}
+        </div>
+    </form>
+</div>
+
+<div class="panel reveal reveal-2 overflow-x-auto">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th class="text-right">Stok</th>
+                <th class="text-right">Harga Beli</th>
+                <th class="text-right">Harga Jual</th>
+                <th>Status</th>
+                <th class="text-right">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in produk %}
+            <tr>
+                <td class="font-medium text-[#F5F7FF]">{{ p.nama }}</td>
+                <td>{{ p.kategori or '-' }}</td>
+                <td class="text-right num">{{ p.stok }}</td>
+                <td class="text-right num whitespace-nowrap">{{ p.harga_beli|rupiah }}</td>
+                <td class="text-right num whitespace-nowrap">{{ p.harga_jual|rupiah }}</td>
+                <td>
+                    {% if p.status == 'Tersedia' %}
+                    <span class="chip chip-ok">Tersedia</span>
+                    {% elif p.status == 'Menipis' %}
+                    <span class="chip chip-warn">Menipis</span>
+                    {% else %}
+                    <span class="chip chip-danger">Habis</span>
+                    {% endif %}
+                </td>
+                <td class="text-right whitespace-nowrap">
+                    <a href="/produk?edit={{ p.id }}#form" class="btn-sm">Edit</a>
+                    <form method="post" action="/produk/{{ p.id }}/hapus" class="inline" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                        <button type="submit" class="btn-sm btn-sm-danger">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-[#A5AEC4] py-10">Belum ada data produk.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<datalist id="kategori-list">
+    {% for k in kategori_list %}<option value="{{ k }}"></option>{% endfor %}
+</datalist>
+{% endblock %}

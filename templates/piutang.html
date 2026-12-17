@@ -1,0 +1,92 @@
+{% extends "base_ops.html" %}
+{% block title %}Piutang{% endblock %}
+
+{% block content %}
+<div class="reveal mb-8">
+    <span class="section-label">Keuangan</span>
+    <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-3">Piutang</h1>
+    <p class="text-sm md:text-base text-[#A5AEC4] mt-2 max-w-xl">Catat utang pelanggan dan pembayaran cicilan.</p>
+</div>
+
+<div id="form" class="panel reveal reveal-1 p-5 md:p-6 mb-6">
+    <h2 class="font-display text-lg font-semibold mb-4">{{ 'Edit Piutang' if edit else 'Tambah Piutang' }}</h2>
+    <form method="post" action="{{ '/piutang/' ~ edit.id ~ '/edit' if edit else '/piutang' }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 text-sm">
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Pelanggan</span>
+            <input type="text" name="pelanggan" value="{{ edit.pelanggan if edit else '' }}" required class="field-input">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Tanggal</span>
+            <input type="date" name="tanggal" value="{{ edit.tanggal if edit else today }}" required class="field-input">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Jatuh Tempo</span>
+            <input type="date" name="jatuh_tempo" value="{{ edit.jatuh_tempo if edit else today }}" required class="field-input">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Awal</span>
+            <input type="number" name="awal" min="0" step="any" value="{{ edit.awal if edit else 0 }}" required class="field-input num">
+        </label>
+        <label class="flex flex-col gap-1.5">
+            <span class="field-label">Dibayar</span>
+            <input type="number" name="dibayar" min="0" step="any" value="{{ edit.dibayar if edit else 0 }}" required class="field-input num">
+        </label>
+        <div class="flex items-end gap-2">
+            <button type="submit" class="btn-primary">Simpan</button>
+            {% if edit %}<a href="/piutang" class="btn-secondary">Batal</a>{% endif %}
+        </div>
+    </form>
+</div>
+
+<div class="panel reveal reveal-2 overflow-x-auto">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Pelanggan</th>
+                <th>Tanggal</th>
+                <th>Jatuh Tempo</th>
+                <th class="text-right">Awal</th>
+                <th class="text-right">Dibayar</th>
+                <th class="text-right">Sisa</th>
+                <th>Status</th>
+                <th class="text-right">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in piutang %}
+            <tr>
+                <td class="font-medium text-[#F5F7FF]">{{ p.pelanggan }}</td>
+                <td class="whitespace-nowrap">{{ p.tanggal }}</td>
+                <td class="whitespace-nowrap">{{ p.jatuh_tempo }}</td>
+                <td class="text-right num whitespace-nowrap">{{ p.awal|rupiah }}</td>
+                <td class="text-right num whitespace-nowrap">{{ p.dibayar|rupiah }}</td>
+                <td class="text-right num whitespace-nowrap font-medium">{{ p.sisa|rupiah }}</td>
+                <td>
+                    {% if p.status == 'Lunas' %}
+                    <span class="chip chip-ok">Lunas</span>
+                    {% elif p.status == 'Jatuh Tempo' %}
+                    <span class="chip chip-danger">Jatuh Tempo</span>
+                    {% else %}
+                    <span class="chip chip-warn">Belum Lunas</span>
+                    {% endif %}
+                </td>
+                <td class="text-right whitespace-nowrap">
+                    {% if p.status != 'Lunas' %}
+                    <form method="post" action="/piutang/{{ p.id }}/cicil" class="inline-flex items-center gap-1">
+                        <input type="number" name="bayar" min="1" step="any" placeholder="Bayar" required class="field-input num !w-24 !px-2 !py-1.5 !text-xs !rounded-full">
+                        <button type="submit" class="btn-sm btn-sm-success">Bayar</button>
+                    </form>
+                    {% endif %}
+                    <a href="/piutang?edit={{ p.id }}#form" class="btn-sm">Edit</a>
+                    <form method="post" action="/piutang/{{ p.id }}/hapus" class="inline" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                        <button type="submit" class="btn-sm btn-sm-danger">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="text-center text-[#A5AEC4] py-10">Belum ada data piutang.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
